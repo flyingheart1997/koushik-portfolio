@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="obsidian-emerald"] {
+  --bg-primary: #070b0f;
+  --bg-surface: #0e141b;
+  --bg-elevated: #141d26;
+  --book-paper: #0f161e;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(16, 185, 129, 0.36);
+}
+
+[data-theme="graphite-amber"] {
+  --bg-primary: #111113;
+  --bg-surface: #18181b;
+  --bg-elevated: #222226;
+  --book-paper: #17171a;
+  --text-primary: #fafaf9;
+  --text-muted: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-secondary: #fb7185;
+  --accent-glow: rgba(245, 158, 11, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(245, 158, 11, 0.38);
+}
+
+[data-theme="zinc-violet"] {
+  --bg-primary: #09090d;
+  --bg-surface: rgba(24, 24, 34, 0.88);
+  --bg-elevated: rgba(34, 34, 48, 0.92);
+  --book-paper: #13131d;
+  --text-primary: #f4f4f8;
+  --text-muted: #a1a1b5;
+  --accent: #8b5cf6;
+  --accent-secondary: #ec4899;
+  --accent-glow: rgba(139, 92, 246, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(139, 92, 246, 0.4);
+}
+
+[data-theme="midnight-sapphire"] {
+  --bg-primary: #070b14;
+  --bg-surface: #0d1422;
+  --bg-elevated: #131d30;
+  --book-paper: #0e1626;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-secondary: #22d3ee;
+  --accent-glow: rgba(59, 130, 246, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(59, 130, 246, 0.4);
+}
+
+[data-theme="crimson-rose"] {
+  --bg-primary: #0d0809;
+  --bg-surface: #171011;
+  --bg-elevated: #211718;
+  --book-paper: #140d0e;
+  --text-primary: #faf5f5;
+  --text-muted: #b3a1a3;
+  --accent: #f43f5e;
+  --accent-secondary: #fb923c;
+  --accent-glow: rgba(244, 63, 94, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(244, 63, 94, 0.4);
+}
+
+[data-theme="mono-silver"] {
+  --bg-primary: #0c0c0e;
+  --bg-surface: #131316;
+  --bg-elevated: #1b1b1f;
+  --book-paper: #111114;
+  --text-primary: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --accent: #e2e8f0;
+  --accent-secondary: #94a3b8;
+  --accent-glow: rgba(226, 232, 240, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(226, 232, 240, 0.34);
+}
+
+[data-theme="lime-terminal"] {
+  --bg-primary: #090d06;
+  --bg-surface: #10160b;
+  --bg-elevated: #172011;
+  --book-paper: #0d1309;
+  --text-primary: #f3f7ee;
+  --text-muted: #9bab8c;
+  --accent: #a3e635;
+  --accent-secondary: #22d3ee;
+  --accent-glow: rgba(163, 230, 53, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(163, 230, 53, 0.36);
+}
+
+[data-theme="aqua-teal"] {
+  --bg-primary: #061012;
+  --bg-surface: #0b191c;
+  --bg-elevated: #112428;
+  --book-paper: #09161a;
+  --text-primary: #f0fdfa;
+  --text-muted: #8fb0b5;
+  --accent: #14b8a6;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(20, 184, 166, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(20, 184, 166, 0.38);
+}
+
+@theme inline {
+  --color-primary-bg: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-book-paper: var(--book-paper);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-accent: var(--border-accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-accent);
+}
+
+@keyframes diagram-dash-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.diagram-flow-dash {
+  animation: diagram-dash-flow 1.8s linear infinite;
+}
+
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-left 28s linear infinite;
+}
+
+.tech-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/*
+ * SVG loop animations. They run on the compositor via CSS and pin their own
+ * transform box, so they never drift off-center the way px transform-origins
+ * or Tailwind's animate-ping do on SVG elements.
+ */
+@keyframes svg-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes svg-breathe {
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes svg-ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.svg-orbit-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svg-orbit-spin 28s linear infinite;
+}
+
+.svg-breathe {
+  transform-box: view-box;
+  animation: svg-breathe 4s ease-in-out infinite;
+}
+
+.svg-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svg-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/*
+ * Build-time placeholders: a soft sweep runs on a pseudo-element's transform,
+ * so the shimmer stays on the compositor and follows the active theme.
+ */
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text-primary) 9%, transparent),
+    transparent
+  );
+  animation: skeleton-sweep 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after,
+  .svg-orbit-spin,
+  .svg-breathe,
+  .svg-ping,
+  .diagram-flow-dash,
+  .tech-marquee-track {
+    animation: none;
+  }
+}
+
+/* Viewer paused the scripted build: freeze CSS-driven loops too (the
+   playback controls themselves opt out via data-playback-ui). */
+html[data-playback='paused'] *:not([data-playback-ui], [data-playback-ui] *),
+html[data-playback='paused'] *::before,
+html[data-playback='paused'] *::after {
+  animation-play-state: paused !important;
+}
