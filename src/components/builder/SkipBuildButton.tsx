@@ -10,10 +10,7 @@ import { uiClasses } from '@/styles/uiClasses';
  * `BuildControlsDock`.
  */
 export function SkipBuildButton() {
-  const stage = useBuilderStore((state) => state.stage);
   const skipToFinale = useBuilderStore((state) => state.skipToFinale);
-
-  if (stage === 'celebration' || stage === 'finale') return null;
 
   return (
     <button

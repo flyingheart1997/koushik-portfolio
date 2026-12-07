@@ -11,7 +11,7 @@ import { SkipBuildButton } from './SkipBuildButton';
 export function BuildControlsDock() {
   const stage = useBuilderStore((state) => state.stage);
 
-  if (stage === 'finale') return null;
+  if (stage === 'celebration' || stage === 'finale') return null;
 
   return (
     <div

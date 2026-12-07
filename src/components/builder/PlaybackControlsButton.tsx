@@ -27,12 +27,12 @@ export function PlaybackControlsButton() {
         'cursor-pointer',
         uiClasses.roamingPill,
         enabled
-          ? 'border-accent bg-elevated/90 text-text-primary shadow-[0_0_18px_var(--accent-glow)]'
+          ? 'border-accent bg-elevated/90 text-text-primary'
           : 'border-white/12 bg-surface/75 text-text-muted hover:border-border-accent hover:text-text-primary'
       )}
     >
       <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
-      <span>Controls</span>
+      <span>Playback</span>
     </button>
   );
 }
