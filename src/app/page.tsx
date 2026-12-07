@@ -1,5 +1,10 @@
+import { ResponsiveStage } from '@/components/common/ResponsiveStage';
 import { PortfolioStudio } from '@/components/builder/PortfolioStudio';
 
 export default function HomePage() {
-  return <PortfolioStudio />;
+  return (
+    <ResponsiveStage>
+      <PortfolioStudio />
+    </ResponsiveStage>
+  );
 }

@@ -25,20 +25,20 @@ export function BookPage({
   return (
     <div
       className={cn(
-        'relative flex h-full w-full flex-col justify-between overflow-hidden bg-book-paper p-5 sm:p-7 select-none',
+        'relative flex h-full w-full flex-col justify-between overflow-hidden bg-book-paper p-4 sm:p-6 select-none',
         side === 'left' &&
-          'rounded-l-2xl border-y border-l border-border-subtle shadow-[inset_-14px_0_26px_rgba(0,0,0,0.3)]',
+        'rounded-l-2xl border-y border-l border-border-subtle shadow-[inset_-14px_0_26px_rgba(0,0,0,0.3)]',
         side === 'right' &&
-          'rounded-r-2xl border-y border-r border-border-subtle shadow-[inset_14px_0_26px_rgba(0,0,0,0.3)]',
+        'rounded-r-2xl border-y border-r border-border-subtle shadow-[inset_14px_0_26px_rgba(0,0,0,0.3)]',
         side === 'single' &&
-          'rounded-2xl border border-border-subtle shadow-[0_18px_45px_rgba(0,0,0,0.5)]',
+        'rounded-2xl border border-border-subtle shadow-[0_18px_45px_rgba(0,0,0,0.5)]',
         className
       )}
     >
       {/* Subtle Inner Page Margin Frame */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-3 rounded-lg border border-white/[0.03]"
+        className="pointer-events-none absolute inset-3 rounded-lg border border-white/3"
       />
 
       {/* Running Header */}
@@ -47,10 +47,11 @@ export function BookPage({
         <span>Koushik Mondal</span>
       </div>
 
-      {/* Page Body */}
+      {/* Page Body. `touch-pan-y` keeps horizontal finger drags for turning pages:
+          a scroll container's touch-action overrides the book's ancestors. */}
       <div
         ref={bodyRef}
-        className="relative z-10 my-3.5 flex-1 overflow-y-auto pr-1"
+        className="relative z-10 my-2.5 flex-1 touch-pan-y overflow-y-auto pr-1"
       >
         {children}
       </div>

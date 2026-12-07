@@ -35,7 +35,7 @@ export const CareerDiagramPage = memo(function CareerDiagramPage({
           <PageHeaderSkeleton headingClass="h-6 w-2/3" />
           <FlowDiagramSkeleton
             nodes={CAREER_NODES}
-            heightClass="flex-1 min-h-[380px]"
+            heightClass="flex-1 min-h-[340px]"
           />
         </div>
       )}
@@ -63,7 +63,7 @@ export const CareerDiagramPage = memo(function CareerDiagramPage({
             boxesActive={instant || headingReady}
             drawEdges={drawEdges}
             instant={instant}
-            heightClass="flex-1 min-h-[380px]"
+            heightClass="flex-1 min-h-[340px]"
             onBoxesComplete={() => emitPageSignal('spread-1-right-boxes')}
             onEdgesComplete={() => emitPageSignal('spread-1-right-done')}
           />

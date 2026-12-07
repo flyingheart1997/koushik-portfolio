@@ -2,14 +2,36 @@
 
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, X } from 'lucide-react';
 import { useBuilderStore } from '@/store/useBuilderStore';
 import { AnimatedCursor } from './AnimatedCursor';
 import { ChapterStepper } from './ChapterStepper';
 import { ThinkingChecklistCard } from './ThinkingChecklistCard';
 import { cn } from '@/utils/cn';
 
-export function PromptChatPanel() {
+/** Shared chrome of the AI panel, whether docked beside the book or shown as a drawer. */
+// `display` is deliberately not in the base: docked toggles it per breakpoint.
+const PANEL_BASE_CLASS =
+  'relative m-3 h-[calc(100vh-1.5rem)] shrink-0 flex-col rounded-2xl border border-white/8 backdrop-blur-2xl';
+
+/** Docked is the desktop sidebar; the drawer is a wider, more opaque overlay on compact screens. */
+const PANEL_VARIANT_CLASS = {
+  docked:
+    'hidden w-92.5 bg-surface/45 shadow-[0_20px_60px_rgba(0,0,0,0.45)] lg:flex xl:w-101.25',
+  drawer:
+    'flex w-[min(calc(100vw-2rem),372px)] bg-surface/90 shadow-[0_20px_60px_rgba(0,0,0,0.55)]',
+} as const;
+
+interface PromptChatPanelProps {
+  variant?: keyof typeof PANEL_VARIANT_CLASS;
+  /** Renders a close button; used by the drawer. */
+  onClose?: () => void;
+}
+
+export function PromptChatPanel({
+  variant = 'docked',
+  onClose,
+}: PromptChatPanelProps) {
   const chatEntries = useBuilderStore((state) => state.chatEntries);
   const typingPrompt = useBuilderStore((state) => state.typingPrompt);
   const isChatSendEnabled = useBuilderStore((state) => state.isChatSendEnabled);
@@ -30,8 +52,18 @@ export function PromptChatPanel() {
   return (
     <aside
       aria-label="AI Portfolio Builder Conversation"
-      className="hidden lg:flex h-[calc(100vh-1.5rem)] w-92.5 xl:w-101.25 m-3 shrink-0 flex-col rounded-2xl border border-white/8 bg-surface/45 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
+      className={cn(PANEL_BASE_CLASS, PANEL_VARIANT_CLASS[variant])}
     >
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close AI sidebar"
+          className="absolute top-3 right-3 z-20 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-elevated/90 text-text-muted transition-colors hover:border-border-accent hover:text-text-primary"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
       {/* Centred roadmap before the first prompt; docks to a top bar afterwards */}
       <div
         className={cn(

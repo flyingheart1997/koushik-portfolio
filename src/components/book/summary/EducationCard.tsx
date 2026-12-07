@@ -41,14 +41,14 @@ export function EducationCard({
       index={revealIndex}
       instant={instant}
       hoverLift
-      className={cn(uiClasses.bookCard, 'flex items-stretch gap-3 p-3')}
+      className={cn(uiClasses.bookCard, 'flex items-center gap-3 p-2.5 sm:p-3')}
     >
-      <span className={cn(uiClasses.iconBadge, 'h-9 w-9 self-start')}>
-        <GraduationCap className="h-4.5 w-4.5" />
+      <span className={cn(uiClasses.iconBadge, 'h-9 w-9')}>
+        <GraduationCap className="h-4 w-4" />
       </span>
 
-      <div className="min-w-0 flex-1 space-y-1">
-        <p className="text-[13px] leading-snug font-semibold text-text-primary">
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <p className="text-xs leading-snug font-semibold text-text-primary">
           <LiveWrittenLine
             text={education.degree}
             visible
@@ -58,7 +58,7 @@ export function EducationCard({
             onComplete={onDegreeComplete}
           />
         </p>
-        <p className="text-[11.5px] leading-snug text-text-muted">
+        <p className="text-[11px] leading-snug text-text-muted">
           {showDetails && (
             <LiveWrittenLine
               text={education.institution}
@@ -83,17 +83,17 @@ export function EducationCard({
           duration: ANIMATION_TIMINGS.BOOK_REVEAL_DURATION_SEC,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="flex shrink-0 flex-col items-start justify-center rounded-lg border border-border-accent/40 bg-accent/10 px-3.5 py-2 text-center"
+        className="flex shrink-0 flex-col items-center justify-center rounded-lg border border-border-accent/45 bg-accent/12 px-3 py-1.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
       >
-        <span className="font-mono text-[8.5px] tracking-widest text-text-muted uppercase">
+        <span className="font-mono text-[8px] tracking-widest text-text-muted uppercase">
           CGPA
         </span>
-        <div className='flex items-center gap-1'>
-          <span className="text-xl leading-tight font-bold text-text-primary tabular-nums">
+        <div className="flex items-baseline gap-0.5">
+          <span className="text-lg leading-tight font-bold text-text-primary tabular-nums">
             {cgpa ? cgpa.score.toFixed(1) : education.cgpa}
           </span>
           {cgpa && (
-            <span className="font-mono text-[9px] text-accent self-end">
+            <span className="font-mono text-[9px] text-accent">
               /{cgpa.max.toFixed(1)}
             </span>
           )}

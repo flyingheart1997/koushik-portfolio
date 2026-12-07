@@ -15,8 +15,24 @@ export interface BookDragState {
   progress: number; // 0 to 1
 }
 
+const IDLE_DRAG_STATE: BookDragState = {
+  isDragging: false,
+  direction: null,
+  progress: 0,
+};
+/** A pointer must stay this close to its start (CSS px) and this fast to count as a tap. */
+const TAP_MAX_DISTANCE_PX = 12;
+const TAP_MAX_MS = 280;
+const FLICK_MAX_MS = 300;
+/** Fraction of the spread a drag must cover to turn the page on release. */
+const TURN_THRESHOLD = 0.25;
+const MIN_DRAG_HALF_WIDTH_PX = 140;
+
 /**
- * Provides realistic mouse/pointer grab-and-flip physics for turning book pages.
+ * Grab-and-flip physics for turning book pages with a mouse or a finger.
+ *
+ * The container should use `touch-action: pan-y` so horizontal drags reach
+ * us as pointer events instead of being claimed by the browser for scrolling.
  */
 export function useBookDragFlip({
   currentIndex,
@@ -31,11 +47,7 @@ export function useBookDragFlip({
   const pendingProgressRef = useRef(0);
   const rafRef = useRef<number | null>(null);
 
-  const [dragState, setDragState] = useState<BookDragState>({
-    isDragging: false,
-    direction: null,
-    progress: 0,
-  });
+  const [dragState, setDragState] = useState<BookDragState>(IDLE_DRAG_STATE);
 
   const cancelPendingFrame = useCallback(() => {
     if (rafRef.current !== null) {
@@ -45,6 +57,13 @@ export function useBookDragFlip({
   }, []);
 
   useEffect(() => cancelPendingFrame, [cancelPendingFrame]);
+
+  const resetGesture = useCallback(() => {
+    cancelPendingFrame();
+    startXRef.current = null;
+    activeDirectionRef.current = null;
+    setDragState(IDLE_DRAG_STATE);
+  }, [cancelPendingFrame]);
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -76,19 +95,26 @@ export function useBookDragFlip({
     [currentIndex, maxUnlockedIndex, enabled]
   );
 
+  const dragProgress = (
+    direction: 'next' | 'prev',
+    deltaX: number,
+    boxWidth: number
+  ) => {
+    const halfWidth = Math.max(MIN_DRAG_HALF_WIDTH_PX, boxWidth * 0.45);
+    return direction === 'next' ? -deltaX / halfWidth : deltaX / halfWidth;
+  };
+
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (startXRef.current === null || !activeDirectionRef.current) return;
       const box = containerRef.current?.getBoundingClientRect();
       if (!box) return;
 
-      const deltaX = e.clientX - startXRef.current;
-      const halfWidth = Math.max(140, box.width * 0.45);
-      const raw =
-        activeDirectionRef.current === 'next'
-          ? -deltaX / halfWidth
-          : deltaX / halfWidth;
-
+      const raw = dragProgress(
+        activeDirectionRef.current,
+        e.clientX - startXRef.current,
+        box.width
+      );
       pendingProgressRef.current = Math.max(0.02, Math.min(1, raw));
 
       // Coalesce pointer events to one React update per frame.
@@ -111,17 +137,16 @@ export function useBookDragFlip({
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (startXRef.current === null || !activeDirectionRef.current) return;
 
-      cancelPendingFrame();
       const dir = activeDirectionRef.current;
       const box = containerRef.current?.getBoundingClientRect();
       const deltaX = e.clientX - startXRef.current;
       const elapsed = performance.now() - startTimeRef.current;
 
-      const halfWidth = Math.max(140, (box?.width ?? 600) * 0.45);
-      const raw = dir === 'next' ? -deltaX / halfWidth : deltaX / halfWidth;
-      const isQuickClick = Math.abs(deltaX) < 12 && elapsed < 280;
-      const isQuickFlick = raw > 0.1 && elapsed < 300;
-      const shouldTurn = raw >= 0.25 || isQuickFlick || isQuickClick;
+      const raw = dragProgress(dir, deltaX, box?.width ?? 600);
+      const isQuickClick =
+        Math.abs(deltaX) < TAP_MAX_DISTANCE_PX && elapsed < TAP_MAX_MS;
+      const isQuickFlick = raw > 0.1 && elapsed < FLICK_MAX_MS;
+      const shouldTurn = raw >= TURN_THRESHOLD || isQuickFlick || isQuickClick;
 
       if (shouldTurn) {
         const startProgress = isQuickClick
@@ -132,11 +157,9 @@ export function useBookDragFlip({
         });
       }
 
-      startXRef.current = null;
-      activeDirectionRef.current = null;
-      setDragState({ isDragging: false, direction: null, progress: 0 });
+      resetGesture();
     },
-    [cancelPendingFrame, currentIndex, onPageChange]
+    [currentIndex, onPageChange, resetGesture]
   );
 
   return {
@@ -146,7 +169,9 @@ export function useBookDragFlip({
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,
       onPointerUp: finishDrag,
-      onPointerCancel: finishDrag,
+      // A cancelled pointer (the browser took over, e.g. a vertical scroll) must
+      // never turn the page: just drop the gesture and let the leaf fold back.
+      onPointerCancel: resetGesture,
     },
   };
 }

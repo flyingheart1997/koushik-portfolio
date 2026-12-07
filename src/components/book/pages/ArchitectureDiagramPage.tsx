@@ -48,7 +48,7 @@ export const ArchitectureDiagramPage = memo(function ArchitectureDiagramPage({
           <PageHeaderSkeleton headingClass="h-6 w-2/3" />
           <FlowDiagramSkeleton
             nodes={FRONTEND_ARCH_NODES}
-            heightClass="flex-1 min-h-[380px]"
+            heightClass="flex-1 min-h-[340px]"
           />
         </div>
       )}
@@ -76,7 +76,7 @@ export const ArchitectureDiagramPage = memo(function ArchitectureDiagramPage({
             boxesActive={instant || headingReady}
             drawEdges={drawEdges}
             instant={instant}
-            heightClass="flex-1 min-h-[380px]"
+            heightClass="flex-1 min-h-[340px]"
             highlightedNodeId={highlightedNodeId}
             onBoxesComplete={() => emitPageSignal('spread-2-right-boxes')}
             onEdgesComplete={() => emitPageSignal('spread-2-right-done')}

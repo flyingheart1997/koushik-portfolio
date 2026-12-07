@@ -49,19 +49,19 @@ export const AntarisCaseStudyPage = memo(function AntarisCaseStudyPage({
   return (
     <BookPage side={side} pageNumber={5} chapterLabel="Ch. III — Antaris Space">
       {!active && (
-        <div aria-hidden className="space-y-3.5">
+        <div aria-hidden className="space-y-3">
           <PageHeaderSkeleton headingClass="h-5 w-4/5" />
-          <SkeletonParagraph lines={4} />
+          <SkeletonParagraph lines={3} />
           <FlowDiagramSkeleton
             nodes={ANTARIS_PLATFORM_NODES}
-            heightClass="h-[200px] sm:h-[240px]"
+            heightClass="h-[190px] sm:h-[220px]"
           />
           <ListSectionSkeleton count={ANTARIS_DELIVERABLES.length} />
         </div>
       )}
 
       {active && (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           <PageRevealBlock index={0} instant={instant} className="space-y-0.5">
             <p className="font-mono text-[10px] tracking-widest text-accent uppercase">
               05 / Space Software Platform
@@ -99,17 +99,17 @@ export const AntarisCaseStudyPage = memo(function AntarisCaseStudyPage({
             boxesActive={instant || summaryDone}
             drawEdges={instant || boxesDone}
             instant={instant}
-            heightClass="h-[200px] sm:h-[240px]"
+            heightClass="h-[190px] sm:h-[220px]"
             onBoxesComplete={() => setBoxesDone(true)}
             onEdgesComplete={() => setEdgesDone(true)}
           />
 
           {instant || edgesDone ? (
-            <div className="border-t border-border-subtle pt-3.5 space-y-2.5">
+            <div className="border-t border-border-subtle pt-3 space-y-2">
               <p className="font-mono text-[10px] tracking-widest text-accent uppercase">
                 Architecture &amp; Engineering Scope
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
                 {ANTARIS_DELIVERABLES.slice(0, visibleDeliverables).map(
                   (item, idx) => (
                     <PageRevealBlock

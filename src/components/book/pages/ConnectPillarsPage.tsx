@@ -70,16 +70,16 @@ export const ConnectPillarsPage = memo(function ConnectPillarsPage({
       chapterLabel="Ch. III — Pillars & Connect"
     >
       {!active && (
-        <div aria-hidden className="space-y-4">
+        <div aria-hidden className="space-y-3">
           <PageHeaderSkeleton headingClass="h-5 w-4/5" />
-          <SkeletonParagraph lines={4} />
+          <SkeletonParagraph lines={3} />
           <ListSectionSkeleton count={architectureHighlights.length} />
           <ChannelsSectionSkeleton count={contactChannels.length} />
         </div>
       )}
 
       {active && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           <PageRevealBlock index={0} instant={instant} className="space-y-0.5">
             <p className="font-mono text-[10px] tracking-widest text-accent uppercase">
               06 / Geminus Tech &amp; Highlights
@@ -112,7 +112,7 @@ export const ConnectPillarsPage = memo(function ConnectPillarsPage({
           )}
 
           {s >= 2 ? (
-            <div className="border-t border-border-subtle pt-3.5 space-y-2.5">
+            <div className="border-t border-border-subtle pt-3 space-y-2">
               <p className="font-mono text-[10px] tracking-widest text-accent uppercase">
                 6 Core Architecture Pillars
               </p>

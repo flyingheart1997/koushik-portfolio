@@ -24,6 +24,8 @@ export const ANIMATION_TIMINGS = {
 
   // Split-screen AI chat composer & cursor click
   WORKSPACE_OPEN_HOLD_MS: 1100,
+  /** Compact screens: how long after the first prompt the AI sidebar folds away. */
+  SIDEBAR_AUTO_COLLAPSE_MS: 950,
   CHAT_ENABLE_SEND_DELAY_MS: 320,
   CHAT_CURSOR_GLIDE_MS: 850,
   CHAT_CURSOR_CLICK_MS: 380,

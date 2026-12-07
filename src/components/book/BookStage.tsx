@@ -297,7 +297,8 @@ export function BookStage() {
         {...pointerHandlers}
         style={{ perspective: '2600px' }}
         className={cn(
-          'pointer-events-none relative flex items-center justify-center',
+          // pan-y: horizontal finger drags are ours (page turns), vertical ones still scroll pages.
+          'pointer-events-none relative flex touch-pan-y items-center justify-center',
           maxUnlocked > 0 ? 'cursor-grab active:cursor-grabbing' : '',
           bookWidthClass
         )}

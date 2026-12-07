@@ -49,16 +49,16 @@ export const SummaryPage = memo(function SummaryPage({
   return (
     <BookPage side={side} pageNumber={1} chapterLabel="Ch. I — Overview">
       {!active && (
-        <div aria-hidden className="space-y-5">
+        <div aria-hidden className="space-y-3.5">
           <PageHeaderSkeleton />
-          <SkeletonParagraph lines={6} />
+          <SkeletonParagraph lines={5} />
           <SummarySectionSkeleton cards={recognition.length} />
           <SummarySectionSkeleton education />
         </div>
       )}
 
       {active && (
-        <div className="space-y-5">
+        <div className="space-y-3.5">
           <PageRevealBlock index={0} instant={instant} className="space-y-1">
             <p className={uiClasses.pageEyebrow}>
               <LiveWrittenLine
@@ -101,7 +101,7 @@ export const SummaryPage = memo(function SummaryPage({
           )}
 
           {s >= RECOGNITION_LABEL_STEP ? (
-            <section className="space-y-2.5 border-t border-border-subtle pt-4">
+            <section className="space-y-2 border-t border-border-subtle pt-3">
               <p className={uiClasses.pageEyebrow}>
                 <LiveWrittenLine
                   text="Recognition"
@@ -136,7 +136,7 @@ export const SummaryPage = memo(function SummaryPage({
           )}
 
           {s >= educationLabelStep ? (
-            <section className="space-y-2.5 border-t border-border-subtle pt-4">
+            <section className="space-y-2 border-t border-border-subtle pt-3">
               <p className={uiClasses.pageEyebrow}>
                 <LiveWrittenLine
                   text="Education"
@@ -183,7 +183,7 @@ function SummarySectionSkeleton({
   return (
     <section
       aria-hidden
-      className="space-y-2.5 border-t border-border-subtle pt-4"
+      className="space-y-2 border-t border-border-subtle pt-3"
     >
       <SectionLabelSkeleton />
       {education ? (
