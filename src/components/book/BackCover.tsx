@@ -2,6 +2,7 @@
 
 import { useId, useMemo } from 'react';
 import { Download, MapPin, RotateCcw } from 'lucide-react';
+import { HoverSweep, SWEEP_HOST_CLASS } from '@/components/common/HoverSweep';
 import { BACK_COVER } from '@/data/backCoverData';
 import { useBuilderStore } from '@/store/useBuilderStore';
 import { createQrMatrix, type QrMatrix } from '@/utils/qrMatrix';
@@ -20,17 +21,23 @@ function qrPath({ size, isDark }: QrMatrix): string {
   return d;
 }
 
-/** One smooth arc under the highlighted word (viewBox 0 0 100 8). */
-const CURVE_PATH = 'M1 1 Q 50 9 99 1';
+/** Smooth arcs under a word (viewBox 0 0 100 8): a smile, and its mirror image, an arch. */
+const CURVE_PATH = {
+  smile: 'M1 1 Q 50 9 99 1',
+  arch: 'M1 7.5 Q 50 -4 99 7.5',
+} as const;
 
-function CurveUnderline() {
+function CurveUnderline({ shape = 'smile' }: { shape?: keyof typeof CURVE_PATH }) {
   const gradientId = useId();
   return (
     <svg
       aria-hidden
       viewBox="0 0 100 8"
       preserveAspectRatio="none"
-      className="absolute inset-x-0 -bottom-1.5 h-1.5 w-full overflow-visible"
+      className={cn(
+        'absolute inset-x-0 h-1.5 w-full overflow-visible',
+        shape === 'arch' ? '-bottom-2' : '-bottom-1.5'
+      )}
     >
       <defs>
         <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
@@ -39,7 +46,7 @@ function CurveUnderline() {
         </linearGradient>
       </defs>
       <path
-        d={CURVE_PATH}
+        d={CURVE_PATH[shape]}
         fill="none"
         stroke={`url(#${gradientId})`}
         strokeWidth="1.8"
@@ -88,8 +95,11 @@ export function BackCover({ side = 'right' }: { side?: BackCoverSide }) {
         <span className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
           {BACK_COVER.eyebrow}
         </span>
-        <span className="font-mono text-[10px] text-text-muted">
-          {BACK_COVER.name}
+        <span className="relative mb-1.5 inline-block font-mono text-[12px]">
+          <span className="bg-linear-to-r from-accent via-text-primary to-accent-secondary bg-clip-text text-transparent">
+            {BACK_COVER.name}
+          </span>
+          <CurveUnderline shape="arch" />
         </span>
       </div>
 
@@ -103,16 +113,24 @@ export function BackCover({ side = 'right' }: { side?: BackCoverSide }) {
           <a
             href={BACK_COVER.resumeHref}
             download={BACK_COVER.resumeDownloadName}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border-accent bg-accent/10 px-3.5 py-2 font-mono text-[11px] font-medium text-accent transition-colors hover:bg-accent/20"
+            className={cn(
+              SWEEP_HOST_CLASS,
+              'inline-flex items-center gap-1.5 rounded-full border border-border-accent bg-accent/10 px-3.5 py-2 font-mono text-[11px] font-medium text-accent'
+            )}
           >
+            <HoverSweep className="bg-accent/25" />
             <Download className="h-3.5 w-3.5" />
             Download Resume
           </a>
           <button
             type="button"
             onClick={replayBuild}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface/90 px-3.5 py-2 font-mono text-[11px] font-medium text-text-primary transition-colors hover:border-border-accent"
+            className={cn(
+              SWEEP_HOST_CLASS,
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface/90 px-3.5 py-2 font-mono text-[11px] font-medium text-text-primary transition-colors hover:border-border-accent'
+            )}
           >
+            <HoverSweep />
             <RotateCcw className="h-3.5 w-3.5" />
             Replay Build
           </button>
@@ -136,12 +154,18 @@ export function BackCover({ side = 'right' }: { side?: BackCoverSide }) {
           </div>
           <figcaption className="font-mono text-[10px] tracking-widest text-text-muted uppercase">
             {BACK_COVER.qrCaptionLead}{' '}
-            <span className="relative inline-block font-semibold">
+            <a
+              href={BACK_COVER.qrHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${BACK_COVER.name}'s LinkedIn profile`}
+              className="relative inline-block cursor-pointer font-semibold transition-opacity hover:opacity-80"
+            >
               <span className="bg-linear-to-r from-accent to-accent-secondary bg-clip-text text-transparent">
                 {BACK_COVER.qrCaptionHighlight}
               </span>
               <CurveUnderline />
-            </span>
+            </a>
           </figcaption>
         </figure>
       </div>

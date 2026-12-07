@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, X } from 'lucide-react';
-import { useBuilderStore } from '@/store/useBuilderStore';
+import { useBuilderStore, type CursorPhase } from '@/store/useBuilderStore';
 import { AnimatedCursor } from './AnimatedCursor';
 import { ChapterStepper } from './ChapterStepper';
 import { ThinkingChecklistCard } from './ThinkingChecklistCard';
@@ -26,11 +26,14 @@ interface PromptChatPanelProps {
   variant?: keyof typeof PANEL_VARIANT_CLASS;
   /** Renders a close button; used by the drawer. */
   onClose?: () => void;
+  /** Animated cursor gesture on the close button (drawer only). */
+  closeCursorPhase?: CursorPhase;
 }
 
 export function PromptChatPanel({
   variant = 'docked',
   onClose,
+  closeCursorPhase = 'hidden',
 }: PromptChatPanelProps) {
   const chatEntries = useBuilderStore((state) => state.chatEntries);
   const typingPrompt = useBuilderStore((state) => state.typingPrompt);
@@ -62,6 +65,7 @@ export function PromptChatPanel({
           className="absolute top-3 right-3 z-20 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-elevated/90 text-text-muted transition-colors hover:border-border-accent hover:text-text-primary"
         >
           <X className="h-3.5 w-3.5" />
+          <AnimatedCursor phase={closeCursorPhase} />
         </button>
       )}
       {/* Centred roadmap before the first prompt; docks to a top bar afterwards */}

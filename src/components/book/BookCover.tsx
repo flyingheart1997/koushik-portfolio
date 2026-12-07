@@ -78,7 +78,7 @@ export function BookCover({ canOpen, onOpenBook }: BookCoverProps) {
 
         <div className="h-px w-14 bg-accent/70" />
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight bg-linear-to-r from-accent via-text-primary to-accent-secondary bg-clip-text text-transparent">
             {profile.name}
           </h1>
           <p className="mt-2 text-xs sm:text-sm font-medium text-accent">

@@ -6,6 +6,7 @@ import { ANIMATION_TIMINGS } from '@/config/animationConstants';
 import { ALL_DOMAINS_ID } from '@/data/techStackData';
 import { LiveWrittenLine } from '@/components/book/LiveWrittenLine';
 import type { SkillDomainWithMeta } from '@/utils/techStackHelpers';
+import { uiClasses } from '@/styles/uiClasses';
 import { cn } from '@/utils/cn';
 import { SkeletonBlock, SkeletonLine } from '../../skeleton/Skeleton';
 import { StackDomainPanel } from './StackDomainPanel';
@@ -168,7 +169,7 @@ export function StackSpotlightGrid({
                         return (
                           <SkeletonLine
                             key={item}
-                            className="h-5 w-16 rounded"
+                            className="h-5 w-18 rounded-full"
                           />
                         );
                       }
@@ -185,10 +186,10 @@ export function StackSpotlightGrid({
                           }
                           onClick={() => onToggleSkill(item)}
                           className={cn(
-                            'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer',
+                            'cursor-pointer',
                             isSelected
-                              ? 'border-accent bg-accent text-primary-bg font-semibold shadow-[0_0_10px_var(--accent-glow)]'
-                              : 'border-border-accent/55 bg-accent/10 text-text-primary hover:bg-accent/20'
+                              ? uiClasses.glassChipActive
+                              : uiClasses.glassChip
                           )}
                         >
                           <LiveWrittenLine

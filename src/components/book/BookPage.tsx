@@ -47,11 +47,11 @@ export function BookPage({
         <span>Koushik Mondal</span>
       </div>
 
-      {/* Page Body. `touch-pan-y` keeps horizontal finger drags for turning pages:
+      {/* Page Body. `touch-page-turn` keeps horizontal finger drags for turning pages:
           a scroll container's touch-action overrides the book's ancestors. */}
       <div
         ref={bodyRef}
-        className="relative z-10 my-2.5 flex-1 touch-pan-y overflow-y-auto pr-1"
+        className="relative z-10 my-2.5 flex-1 touch-page-turn overflow-y-auto pr-1"
       >
         {children}
       </div>

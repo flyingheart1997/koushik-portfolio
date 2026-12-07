@@ -15,7 +15,7 @@ export const BACK_COVER = {
   name: resumeData.profile.name,
   /** QR target: the reader is already on the portfolio, so point at LinkedIn. */
   qrHref: linkedInHref,
-  qrCaptionLead: 'Scan to connect on',
+  qrCaptionLead: 'Scan or click to connect on',
   /** Picked out with a gradient and a wave underline. */
   qrCaptionHighlight: 'LinkedIn',
   resumeHref: RESUME_FILE_HREF,

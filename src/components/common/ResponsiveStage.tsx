@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLockDocumentScroll } from '@/hooks/useLockDocumentScroll';
+import { useMirrorStageRotation } from '@/hooks/useMirrorStageRotation';
 import { useMirrorStageTheme } from '@/hooks/useMirrorStageTheme';
 import { useStageLayout } from '@/hooks/useStageLayout';
 import type { StageLayout } from '@/utils/stageLayout';
@@ -35,6 +36,7 @@ function ScaledStage({ layout }: { layout: StageLayout }) {
     layout;
 
   useMirrorStageTheme(frameRef, isLoaded);
+  useMirrorStageRotation(frameRef, isLoaded, rotated);
   useLockDocumentScroll();
 
   // Centre the scaled stage inside the (possibly rotated) available area.

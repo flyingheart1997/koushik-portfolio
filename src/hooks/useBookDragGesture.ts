@@ -35,7 +35,7 @@ function progressFor(direction: TurnDirection, deltaX: number, halfWidth: number
  * reports what the pointer is doing; the caller owns the leaf. Reporting is
  * per-event and state-free, so a drag never re-renders React.
  *
- * The container should use `touch-action: pan-y` so horizontal drags reach us
+ * The container should use the `touch-page-turn` class so horizontal drags reach us
  * as pointer events instead of being claimed by the browser for scrolling.
  */
 export function useBookDragGesture(options: UseBookDragGestureOptions) {

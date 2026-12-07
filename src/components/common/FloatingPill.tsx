@@ -1,8 +1,9 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { GripVertical } from 'lucide-react';
 import { uiClasses } from '@/styles/uiClasses';
+import { HoverSweep, SWEEP_HOST_CLASS } from './HoverSweep';
 import { cn } from '@/utils/cn';
 
 interface FloatingPillProps {
@@ -54,27 +55,23 @@ export function FloatingPill({
   ariaLabel,
 }: FloatingPillProps) {
   const pillClass = cn(
-    'group relative select-none touch-none',
+    'group select-none touch-none text-text-muted hover:text-text-primary border-px',
+    SWEEP_HOST_CLASS,
     uiClasses.roamingPill,
-    'bg-surface/70 backdrop-blur-xl transition-all duration-200',
+    'bg-surface/40 backdrop-blur-xl transition-all duration-200',
     isDragging
       ? 'cursor-grabbing scale-105'
-      : 'cursor-grab hover:border-accent/65 hover:shadow-[0_0_8px_var(--accent-glow)]',
-    active &&
-    'border-accent bg-elevated/90 text-text-primary shadow-[0_0_8px_var(--accent-glow)]',
-    accent &&
-    !active &&
-    'border-border-accent bg-accent/15 text-text-primary hover:bg-accent/25',
-    !active &&
-    !accent &&
-    'border-white/[0.12] text-text-muted hover:text-text-primary'
+      : cn('cursor-grab'),
+    !active && 'hover:border-accent/65',
+    active ? 'border-accent/65' : 'border-white/[0.12]'
   );
 
   const innerContent = (
-    <>
+    <Fragment>
+      <HoverSweep />
       <GripVertical className="h-3 w-3 shrink-0 text-text-muted/45 transition-colors group-hover:text-accent" />
       {children}
-    </>
+    </Fragment>
   );
 
   return (

@@ -3,12 +3,14 @@
 import { Download, RotateCcw } from 'lucide-react';
 import { FloatingPill } from '@/components/common/FloatingPill';
 import { useFreeRoamingPills } from '@/hooks/useFreeRoamingPills';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useBuilderStore } from '@/store/useBuilderStore';
 import { usePlaybackStore } from '@/store/usePlaybackStore';
 import { useThemeStore } from '@/store/useThemeStore';
 import { RESUME_DOWNLOAD_NAME, RESUME_FILE_HREF } from '@/data/resumeData';
 import { THEME_OPTIONS } from '@/styles/themes';
+import { uiClasses } from '@/styles/uiClasses';
+import { cn } from '@/utils/cn';
+import { isClosedSpread } from '@/utils/spreadModel';
 
 /**
  * Coordinates the free-roaming interactive pills (one per theme, plus Resume
@@ -29,16 +31,14 @@ export function FloatingActionPills({
   const setTheme = useThemeStore((state) => state.setTheme);
   const replayBuild = useBuilderStore((state) => state.replayBuild);
   const activeSpread = useBuilderStore((state) => state.activeSpread);
-  const activeMobilePage = useBuilderStore((state) => state.activeMobilePage);
   const stage = useBuilderStore((state) => state.stage);
   const playbackPaused = usePlaybackStore((state) => state.paused);
 
-  // Narrow viewports never show the book (they get the scaled stage, whose inner
-  // viewport is always wide), so the single-page index is only a fallback.
-  const isTwoPageSpread = useMediaQuery('(min-width: 768px)');
-  const isBookOpen = isTwoPageSpread ? activeSpread > 0 : activeMobilePage > 0;
+  // Pills hold still while the book lies open and roam when it is shut: on the
+  // front cover or on the back cover.
+  const isBookOpen = !isClosedSpread(activeSpread);
 
-  const layoutTrigger = `${stage}-${activeSpread}-${activeMobilePage}`;
+  const layoutTrigger = `${stage}-${activeSpread}`;
   const { registerEl, getHandlers, hoveredIdx, draggingIdx } =
     useFreeRoamingPills(
       THEME_OPTIONS.length + (showActions ? 2 : 0),
@@ -72,12 +72,19 @@ export function FloatingActionPills({
             onClick={() => setTheme(option.id)}
           >
             <span
-              className="h-2.5 w-2.5 rounded-full ring-1 ring-white/25"
+              className="h-2.5 w-2.5 rounded-full ring-1 ring-white/25 animate-pulse"
               style={{
                 background: `linear-gradient(135deg, ${option.swatchPrimary}, ${option.swatchSecondary})`,
               }}
             />
-            <span className="hidden sm:inline">{option.shortLabel}</span>
+            <span
+              className={cn(
+                'hidden sm:inline',
+                theme === option.id && uiClasses.gradientText
+              )}
+            >
+              {option.shortLabel}
+            </span>
           </FloatingPill>
         );
       })}

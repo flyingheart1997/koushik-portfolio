@@ -8,6 +8,7 @@ import {
 } from '@/config/bookStageConstants';
 import { useBookDragGesture } from '@/hooks/useBookDragGesture';
 import { useBookTurn } from '@/hooks/useBookTurn';
+import { useIsCompactStage } from '@/hooks/useIsCompactStage';
 import { useBuilderStore } from '@/store/useBuilderStore';
 import { cn } from '@/utils/cn';
 import { BACK_COVER_SPREAD } from '@/utils/spreadModel';
@@ -28,6 +29,9 @@ export function BookStage() {
   const stage = useBuilderStore((state) => state.stage);
   const builtSpreadCount = useBuilderStore((state) => state.builtSpreadCount);
   const activeSpread = useBuilderStore((state) => state.activeSpread);
+  // Compact screens show the AI session as a drawer, so the book keeps its full size.
+  const isCompact = useIsCompactStage();
+  const hasDockedSidebar = stage === 'building' && !isCompact;
 
   const isFinale = stage === 'finale';
   // The back cover only exists once the build is finished, so it opens in the finale.
@@ -53,10 +57,10 @@ export function BookStage() {
         {...pointerHandlers}
         style={{ perspective: `${BOOK_PERSPECTIVE_PX}px` }}
         className={cn(
-          // pan-y: horizontal finger drags are ours (page turns), vertical ones still scroll pages.
-          'pointer-events-none relative flex touch-pan-y items-center justify-center',
+          // Horizontal finger drags are ours (page turns), vertical ones still scroll pages.
+          'pointer-events-none relative flex touch-page-turn items-center justify-center',
           maxSpread > 0 && 'cursor-grab active:cursor-grabbing',
-          stage === 'building' ? BOOK_SIZE_CLASS_WITH_SIDEBAR : BOOK_SIZE_CLASS
+          hasDockedSidebar ? BOOK_SIZE_CLASS_WITH_SIDEBAR : BOOK_SIZE_CLASS
         )}
       >
         <BookShadow shift={shift} />

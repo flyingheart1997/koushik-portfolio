@@ -2,7 +2,9 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, ExternalLink } from 'lucide-react';
+import { HoverSweep, SWEEP_HOST_CLASS } from '@/components/common/HoverSweep';
 import { SocialIcon } from '@/components/common/SocialIcon';
+import { cn } from '@/utils/cn';
 import { ANIMATION_TIMINGS } from '@/config/animationConstants';
 import { CHANNEL_NAMES } from '@/data/bookDiagramsData';
 import { RESUME_DOWNLOAD_NAME } from '@/data/resumeData';
@@ -52,8 +54,12 @@ export function DirectChannelsSection({
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -2 }}
               transition={{ duration: 0.25 }}
-              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-elevated/60 px-3 py-2 text-xs transition-colors hover:border-border-accent hover:bg-elevated"
+              className={cn(
+                SWEEP_HOST_CLASS,
+                'flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-elevated/60 px-3 py-2 text-xs transition-colors hover:border-border-accent'
+              )}
             >
+              <HoverSweep />
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
                   <SocialIcon type={social.type} className="h-3.5 w-3.5" />
@@ -99,8 +105,12 @@ export function DirectChannelsSection({
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2, scale: 1.01 }}
             transition={{ duration: 0.28 }}
-            className="flex w-full sm:w-[calc(50%-0.25rem)] items-center justify-between gap-2 rounded-xl border border-border-accent bg-accent/12 px-3 py-2 text-xs transition-colors hover:bg-accent/20"
+            className={cn(
+              SWEEP_HOST_CLASS,
+              'flex w-full sm:w-[calc(50%-0.25rem)] items-center justify-between gap-2 rounded-xl border border-border-accent bg-accent/12 px-3 py-2 text-xs'
+            )}
           >
+            <HoverSweep className="bg-accent/25" />
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-primary-bg">
                 <Download className="h-3.5 w-3.5" />

@@ -61,7 +61,7 @@ export function StackConstellationCanvas({
         duration: ANIMATION_TIMINGS.BOOK_REVEAL_DURATION_SEC,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative flex h-39 sm:h-42 w-full items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-primary-bg/70"
+      className="relative flex h-39 sm:h-40 w-full items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-primary-bg/70"
       style={{
         backgroundImage:
           'radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)',

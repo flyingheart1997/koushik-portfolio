@@ -21,7 +21,7 @@ export interface AiChatEntry {
   phase: 'awaiting_steps' | 'thinking' | 'responded';
 }
 
-interface BuilderState {
+export interface BuilderState {
   stage: BuilderStage;
   runKey: number;
 

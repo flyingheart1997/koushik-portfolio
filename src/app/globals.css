@@ -113,6 +113,32 @@
   --border-accent: rgba(20, 184, 166, 0.38);
 }
 
+/*
+ * Touch axis for page turning: horizontal drags turn pages, vertical ones
+ * scroll. In the rotated small-screen stage the browser still reads
+ * touch-action in real screen directions, so the axes swap there.
+ */
+.touch-page-turn {
+  touch-action: pan-y;
+}
+html[data-stage-rotated] .touch-page-turn {
+  touch-action: pan-x;
+}
+
+/*
+ * Thin ring painted in the theme's two accent colours. A masked pseudo-element,
+ * so the host keeps its own (possibly translucent) fill and corner radius.
+ */
+.gradient-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 0.7px;
+  border-radius: inherit;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 @theme inline {
   --color-primary-bg: var(--bg-primary);
   --color-surface: var(--bg-surface);

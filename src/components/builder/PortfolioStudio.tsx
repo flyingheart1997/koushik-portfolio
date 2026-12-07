@@ -14,6 +14,7 @@ import { CelebrationScreen } from './CelebrationScreen';
 import { EnvironmentSetupScreen } from './EnvironmentSetupScreen';
 import { LandingPromptScreen } from './LandingPromptScreen';
 import { PromptChatPanel } from './PromptChatPanel';
+import { SidebarDrawer } from './SidebarDrawer';
 import { SidebarToggleBadge } from './SidebarToggleBadge';
 import { PlaybackOverlay } from './playback/PlaybackOverlay';
 
@@ -26,6 +27,8 @@ export function PortfolioStudio() {
     showDockedSidebar,
     showToggleBadge,
     isDrawerOpen,
+    openCursorPhase,
+    closeCursorPhase,
     openDrawer,
     closeDrawer,
   } = useCompactSidebar();
@@ -41,7 +44,14 @@ export function PortfolioStudio() {
       {/* Controls badge + Skip Build (visible from Landing until Finale) */}
       <BuildControlsDock />
 
-      {showToggleBadge && <SidebarToggleBadge onOpen={openDrawer} />}
+      {showToggleBadge && (
+        <SidebarToggleBadge onOpen={openDrawer} cursorPhase={openCursorPhase} />
+      )}
+      <SidebarDrawer
+        isOpen={isDrawerOpen}
+        onClose={closeDrawer}
+        closeCursorPhase={closeCursorPhase}
+      />
 
       <AnimatePresence mode="wait">
         {stage === 'landing' && <LandingPromptScreen key="landing" />}
@@ -57,7 +67,7 @@ export function PortfolioStudio() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none relative z-10 flex h-screen w-full overflow-hidden"
           >
-            {/* Left AI Conversation Sidebar (auto-collapses after 1st prompt on compact screens) */}
+            {/* Left AI Conversation Sidebar (wide screens only; compact screens use the drawer) */}
             <AnimatePresence initial={false}>
               {showDockedSidebar && (
                 <motion.div
@@ -70,32 +80,6 @@ export function PortfolioStudio() {
                 >
                   <PromptChatPanel />
                 </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* On-demand AI Drawer Overlay when toggled back open on compact screens */}
-            <AnimatePresence>
-              {isDrawerOpen && (
-                <>
-                  <motion.div
-                    key="drawer-backdrop"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onClick={closeDrawer}
-                    className="pointer-events-auto fixed inset-0 z-54 bg-black/45 backdrop-blur-xs"
-                  />
-                  <motion.div
-                    key="drawer-panel"
-                    initial={{ opacity: 0, x: -28 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -28 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="pointer-events-auto fixed inset-y-0 left-0 z-55 h-full"
-                  >
-                    <PromptChatPanel variant="drawer" onClose={closeDrawer} />
-                  </motion.div>
-                </>
               )}
             </AnimatePresence>
 
