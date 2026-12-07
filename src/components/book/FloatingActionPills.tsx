@@ -33,7 +33,8 @@ export function FloatingActionPills({
   const stage = useBuilderStore((state) => state.stage);
   const playbackPaused = usePlaybackStore((state) => state.paused);
 
-  // Same breakpoint BookStage uses to pick two-page spreads vs. single pages
+  // Narrow viewports never show the book (they get the scaled stage, whose inner
+  // viewport is always wide), so the single-page index is only a fallback.
   const isTwoPageSpread = useMediaQuery('(min-width: 768px)');
   const isBookOpen = isTwoPageSpread ? activeSpread > 0 : activeMobilePage > 0;
 

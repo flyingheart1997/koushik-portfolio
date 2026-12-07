@@ -93,7 +93,7 @@ export function EducationCardSkeleton() {
         <SkeletonLine className="h-3 w-3/4" />
         <SkeletonLine className="h-2 w-1/2" />
       </div>
-      <SkeletonLine className="h-6 w-16 rounded-full" />
+      <SkeletonLine className="h-11 w-11 shrink-0 rounded-full" />
     </div>
   );
 }

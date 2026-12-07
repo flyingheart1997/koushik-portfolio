@@ -1,7 +1,6 @@
 'use client';
 
 import { CalendarDays, GraduationCap } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { ANIMATION_TIMINGS } from '@/config/animationConstants';
 import { uiClasses } from '@/styles/uiClasses';
 import type { EducationItem } from '@/types/portfolio';
@@ -9,6 +8,7 @@ import { cn } from '@/utils/cn';
 import { parseCgpa } from '@/utils/educationHelpers';
 import { LiveWrittenLine } from '../LiveWrittenLine';
 import { PageRevealBlock } from '../PageRevealBlock';
+import { CgpaRing } from './CgpaRing';
 
 interface EducationCardProps {
   education: EducationItem;
@@ -21,8 +21,8 @@ interface EducationCardProps {
 }
 
 /**
- * Education tile: degree and institution on the left, with the CGPA presented
- * as a compact score badge on the right.
+ * Education tile: degree, institution and graduation year on the left, with
+ * the CGPA drawn as a progress ring on the right.
  */
 export function EducationCard({
   education,
@@ -41,10 +41,24 @@ export function EducationCard({
       index={revealIndex}
       instant={instant}
       hoverLift
-      className={cn(uiClasses.bookCard, 'flex items-center gap-3 p-2.5 sm:p-3')}
+      className={cn(
+        uiClasses.bookCard,
+        'relative flex items-center gap-3 overflow-hidden p-2.5 pl-4 sm:p-3 sm:pl-4'
+      )}
     >
-      <span className={cn(uiClasses.iconBadge, 'h-9 w-9')}>
-        <GraduationCap className="h-4 w-4" />
+      {/* Accent spine down the card's leading edge */}
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-1 bg-linear-to-b from-accent to-accent-secondary"
+      />
+
+      <span
+        className={cn(
+          uiClasses.iconBadge,
+          'h-10 w-10 bg-linear-to-br from-accent/25 to-accent-secondary/10 shadow-[0_0_14px_var(--accent-glow)]'
+        )}
+      >
+        <GraduationCap className="h-4.5 w-4.5" />
       </span>
 
       <div className="min-w-0 flex-1 space-y-0.5">
@@ -70,35 +84,18 @@ export function EducationCard({
             />
           )}
         </p>
-        <p className="inline-flex items-center gap-1 pt-0.5 font-mono text-[9.5px] text-accent">
+        <p className="mt-1 inline-flex items-center gap-1 rounded-full border border-border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-[9.5px] text-accent">
           <CalendarDays className="h-2.5 w-2.5" />
           Class of {education.graduated}
         </p>
       </div>
 
-      <motion.div
-        initial={instant ? false : { opacity: 0, scale: 0.85 }}
-        animate={{ opacity: showScore ? 1 : 0, scale: showScore ? 1 : 0.85 }}
-        transition={{
-          duration: ANIMATION_TIMINGS.BOOK_REVEAL_DURATION_SEC,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="flex shrink-0 flex-col items-center justify-center rounded-lg border border-border-accent/45 bg-accent/12 px-3 py-1.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-      >
-        <span className="font-mono text-[8px] tracking-widest text-text-muted uppercase">
-          CGPA
-        </span>
-        <div className="flex items-baseline gap-0.5">
-          <span className="text-lg leading-tight font-bold text-text-primary tabular-nums">
-            {cgpa ? cgpa.score.toFixed(1) : education.cgpa}
-          </span>
-          {cgpa && (
-            <span className="font-mono text-[9px] text-accent">
-              /{cgpa.max.toFixed(1)}
-            </span>
-          )}
-        </div>
-      </motion.div>
+      <CgpaRing
+        cgpa={cgpa}
+        rawText={education.cgpa}
+        visible={showScore}
+        instant={instant}
+      />
     </PageRevealBlock>
   );
 }

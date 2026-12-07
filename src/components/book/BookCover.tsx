@@ -14,7 +14,7 @@ export function BookCover({ canOpen, onOpenBook }: BookCoverProps) {
   const { profile } = resumeData;
 
   return (
-    <div className="relative h-full w-full select-none overflow-hidden rounded-r-2xl rounded-l-md border border-border-accent bg-linear-to-br from-elevated via-book-paper to-primary-bg p-7 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex flex-col justify-between">
+    <div className="relative h-full w-full select-none overflow-hidden rounded-r-2xl rounded-l-md border border-border-accent bg-linear-to-br from-elevated via-book-paper to-primary-bg p-7 sm:p-9 flex flex-col justify-between">
       {/* Book Spine Left Seam */}
       <div
         aria-hidden
